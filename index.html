@@ -1,0 +1,176 @@
+npm run dev
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f8ff" />
+    <meta
+      name="description"
+      content="Your friendly companion for nursing, teaching, law, entry tests, and government job preparation."
+    />
+    <title>Student Saathi — your next step starts here</title>
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/css/style.css" />
+    <script type="module" src="./src/js/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <button class="sidebar-backdrop" type="button" aria-label="Close navigation"></button>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#dashboard" aria-label="Student Saathi home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect width="40" height="40" rx="13" fill="currentColor" />
+              <path d="M10 16.2 20 11l10 5.2L20 21.5l-10-5.3Z" fill="#fff" />
+              <path d="M14 18.6v5.3c3.5 2.9 8.5 2.9 12 0v-5.3l-6 3.2-6-3.2Z" fill="#DCEBFF" />
+              <path d="M30 16.5v6" stroke="#fff" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name">Student <strong>Saathi</strong><small>YOUR LEARNING COMPANION</small></span>
+        </a>
+
+        <p class="nav-label">MENU</p>
+        <nav class="side-nav">
+          <a class="nav-link is-active" href="#dashboard" data-nav-link>
+            <span class="nav-icon" aria-hidden="true">⌂</span> Dashboard
+          </a>
+          <a class="nav-link" href="#courses" data-nav-link>
+            <span class="nav-icon nav-icon-grid" aria-hidden="true">▦</span> Explore courses
+          </a>
+          <a class="nav-link" href="#entry-tests" data-nav-link>
+            <span class="nav-icon" aria-hidden="true">✳</span> Entry test prep
+          </a>
+          <a class="nav-link" href="#popular" data-nav-link>
+            <span class="nav-icon" aria-hidden="true">♧</span> Popular courses
+          </a>
+          <a class="nav-link" href="#subscription" data-nav-link>
+            <span class="nav-icon" aria-hidden="true">◇</span> Subscription
+          </a>
+        </nav>
+
+        <div class="sidebar-help">
+          <span class="help-sparkle" aria-hidden="true">✦</span>
+          <strong>One step at a time.</strong>
+          <p>Your goals are closer than they feel. Let’s get there together.</p>
+          <a href="#courses">Find your course <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="sidebar-footer"><span class="online-dot"></span> YOUR FUTURE, IN FOCUS</div>
+      </aside>
+
+      <main class="main-content" id="dashboard">
+        <header class="topbar">
+          <button class="mobile-menu-button" type="button" aria-label="Open navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="breadcrumb"><span>Pages</span><span aria-hidden="true">/</span><strong>Dashboard</strong></div>
+          <a class="topbar-course-link" href="#courses">Explore courses <span aria-hidden="true">↗</span></a>
+        </header>
+
+        <div class="page-content">
+          <section class="welcome-banner" aria-labelledby="welcome-title">
+            <div class="welcome-copy">
+              <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR LEARNING JOURNEY</span>
+              <h1 id="welcome-title">Big goals.<br />One <span>step at a time.</span></h1>
+              <p>A little progress each day adds up. Find your path, prepare with purpose, and make your next move count.</p>
+              <a class="button button-primary welcome-button" href="#courses">Find your course <span aria-hidden="true">→</span></a>
+              <span class="welcome-note"><span aria-hidden="true">✦</span> Made for students, made for your future</span>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <div class="art-orbit orbit-one"></div>
+              <div class="art-orbit orbit-two"></div>
+              <div class="art-book">
+                <div class="book-spine"></div>
+                <div class="book-page"><span></span><span></span><span></span><span></span><span></span><b>YOUR<br />NEXT<br />CHAPTER</b></div>
+              </div>
+              <div class="art-cap"><span></span><i></i></div>
+              <div class="art-star star-one">✦</div><div class="art-star star-two">✳</div>
+              <div class="art-pill">YOUR FUTURE LOOKS BRIGHT <span>↗</span></div>
+              <div class="art-dot dot-one"></div><div class="art-dot dot-two"></div>
+            </div>
+          </section>
+
+          <section class="section-block" id="entry-tests" aria-labelledby="entry-title">
+            <div class="section-heading">
+              <div><span class="section-kicker">A PATH THAT FITS YOU</span><h2 id="entry-title">Explore your courses</h2></div>
+              <a class="text-link" href="#courses">See all courses <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="quick-stats" aria-label="Course categories">
+              <div class="stat-item"><span class="stat-icon stat-blue">✳</span><span><strong>6</strong><small>Career pathways</small></span></div>
+              <span class="stat-divider"></span>
+              <div class="stat-item"><span class="stat-icon stat-lilac">⌁</span><span><strong>Made for you</strong><small>Focused preparation</small></span></div>
+              <span class="stat-divider"></span>
+              <div class="stat-item"><span class="stat-icon stat-green">✓</span><span><strong>Learn at your pace</strong><small>Access on your device</small></span></div>
+            </div>
+          </section>
+
+          <section class="section-block courses-section" id="courses" aria-labelledby="courses-title">
+            <div class="section-heading section-heading-courses">
+              <div><span class="section-kicker">TAKE THE FIRST STEP</span><h2 id="courses-title">Find your learning path</h2><p class="section-subtitle">Choose a goal. We’ll help you move toward it.</p></div>
+              <span class="course-count"><span class="online-dot"></span> 6 learning paths</span>
+            </div>
+            <div class="category-grid" id="category-grid" aria-live="polite"></div>
+          </section>
+
+          <section class="section-block popular-section" id="popular" aria-labelledby="popular-title">
+            <div class="section-heading">
+              <div><span class="section-kicker">A GOOD PLACE TO START</span><h2 id="popular-title">Popular courses</h2></div>
+              <div class="slider-controls">
+                <button class="slider-arrow" type="button" data-slider="previous" aria-label="Scroll courses left">←</button>
+                <button class="slider-arrow" type="button" data-slider="next" aria-label="Scroll courses right">→</button>
+              </div>
+            </div>
+            <div class="popular-track" id="popular-track" aria-label="Popular learning paths" tabindex="0"></div>
+            <div class="slider-progress"><span id="slider-progress-fill"></span></div>
+          </section>
+
+          <section class="enrollment-banner" aria-labelledby="enrollment-title">
+            <div class="enrollment-copy">
+              <span class="section-kicker">YOUR JOURNEY, YOUR PACE</span>
+              <h2 id="enrollment-title">Ready to get started?</h2>
+              <p>Pick a course that fits your goals. Your learning path will be here whenever you're ready.</p>
+              <a class="button button-dark" href="#courses">Explore learning paths <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="enrollment-decoration" aria-hidden="true"><span>01</span><div class="decoration-line"></div><span>02</span><div class="decoration-line"></div><span class="decoration-check">✓</span></div>
+          </section>
+
+          <section class="section-block subscription-section" id="subscription" aria-labelledby="subscription-title">
+            <div class="subscription-card">
+              <div class="subscription-copy">
+                <span class="plan-badge"><span>✦</span> SIMPLE, MANUAL ACTIVATION</span>
+                <h2 id="subscription-title">Invest in your next step.</h2>
+                <p>One course at a time. Pay securely through Easypaisa, then use your course activation code to unlock your chosen path.</p>
+                <ul class="plan-benefits">
+                  <li><span>✓</span> One-time payment of Rs. 299 per course</li>
+                  <li><span>✓</span> Activation code unlocks its matching course</li>
+                  <li><span>✓</span> Course access stays saved on this device</li>
+                </ul>
+              </div>
+              <div class="price-card">
+                <span>COURSE ACCESS</span><div class="price"><small>Rs.</small> 299</div><p>One-time, per course</p>
+                <button class="button button-primary price-button" type="button" data-open-payment>View payment details <span aria-hidden="true">→</span></button>
+                <small class="price-note">Payment is confirmed manually. No automatic payment verification.</small>
+              </div>
+            </div>
+          </section>
+
+          <footer class="page-footer"><a class="footer-brand" href="#dashboard">Student Saathi</a><span>Small steps make a meaningful journey.</span><a href="#subscription">Payment help <span aria-hidden="true">↗</span></a></footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+        <button class="modal-close" type="button" aria-label="Close dialog">×</button>
+        <div class="modal-content" id="modal-content"></div>
+      </section>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
