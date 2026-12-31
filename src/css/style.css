@@ -65,39 +65,38 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .mobile-menu-button, .sidebar-backdrop { display: none; }
 .page-content { max-width: 1290px; margin: 0 auto; padding: 31px 48px 0; }
 
-.welcome-banner { position: relative; display: flex; min-height: 284px; overflow: hidden; border: 1px solid #e9edfc; border-radius: 17px; background: linear-gradient(111deg, #fff 3%, #f6f8ff 66%, #eef2ff 100%); }
+.welcome-banner { position: relative; display: flex; min-height: 284px; overflow: hidden; border: 0; border-radius: 20px; background: linear-gradient(120deg, #7c3aed, #a855f7 55%, #ec4899); }
 .welcome-copy { position: relative; z-index: 2; width: 58%; padding: 30px 38px; }
 .eyebrow, .section-kicker { color: #8592ad; font-size: 9px; font-weight: 700; letter-spacing: 1.25px; }
-.eyebrow { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #e9edfa; border-radius: 20px; color: #6f7e9d; background: #ffffffc9; }
-.eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
-.welcome-copy h1 { margin: 15px 0 10px; color: #1c2947; font-family: var(--font-display); font-size: clamp(30px, 3.5vw, 40px); font-weight: 800; letter-spacing: -2.1px; line-height: 1.12; }
-.welcome-copy h1 span { color: var(--blue); }
-.welcome-copy > p { max-width: 386px; margin: 0; color: #78839a; font-size: 11px; line-height: 1.75; }
+.eyebrow { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #ffffff55; border-radius: 20px; color: #fff; background: #ffffff33; }
+.eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: #fde68a; }
+.welcome-copy h1 { margin: 15px 0 10px; color: #fff; font-family: var(--font-display); font-size: clamp(30px, 3.5vw, 40px); font-weight: 800; letter-spacing: -2.1px; line-height: 1.12; }
+.welcome-copy h1 span { color: #fde68a; }
+.welcome-copy > p { max-width: 386px; margin: 0; color: #f3e8ff; font-size: 11px; line-height: 1.75; }
 .button { display: inline-flex; min-height: 39px; align-items: center; justify-content: center; gap: 12px; padding: 0 16px; border: 0; border-radius: 8px; cursor: pointer; font-size: 10px; font-weight: 700; transition: background .18s, transform .18s, box-shadow .18s; }
 .button:hover { transform: translateY(-1px); }
-.button-primary { color: #fff; background: var(--blue); box-shadow: 0 5px 12px #4266e82b; }
-.button-primary:hover { background: var(--blue-dark); box-shadow: 0 7px 15px #4266e83b; }
+.button-primary { color: #7c3aed; background: #fff; box-shadow: 0 5px 12px #00000022; }
+.button-primary:hover { background: #f3e8ff; box-shadow: 0 7px 15px #0000002b; }
 .button-secondary { border: 1px solid #e2e7f1; color: #59678a; background: #fff; }
 .button-secondary:hover { border-color: #ccd6f1; color: var(--blue); background: #f8faff; }
 .welcome-button { margin-top: 16px; }
-.welcome-note { display: inline-flex; align-items: center; gap: 5px; margin-left: 12px; color: #9aa3b5; font-size: 9px; }
-.welcome-note span { color: #efb44a; }
+.welcome-note { display: inline-flex; align-items: center; gap: 5px; margin-left: 12px; color: #f3e8ff; font-size: 9px; }
+.welcome-note span { color: #fde68a; }
 .welcome-art { position: absolute; inset: 0 0 0 54%; overflow: hidden; }
-.art-orbit { position: absolute; top: 16px; left: 48%; width: 200px; height: 200px; border: 1px solid #dce4ff; border-radius: 50%; }
-.orbit-two { top: 38px; left: 42%; width: 155px; height: 155px; border-color: #e7ecff; }
-.art-book { position: absolute; top: 61px; left: 41%; display: flex; width: 130px; height: 149px; padding: 10px 9px 10px 5px; transform: rotate(-8deg); border-radius: 5px 10px 9px 5px; background: linear-gradient(90deg, #bdcafa, #91a9f5 24%, #6281e8 25%, #4565d4); box-shadow: 0 15px 31px #4967c834; }
+.art-orbit { position: absolute; top: 16px; left: 48%; width: 200px; height: 200px; border: 1px solid #ffffff44; border-radius: 50%; }
+.orbit-two { top: 38px; left: 42%; width: 155px; height: 155px; border-color: #ffffff33; }
+.art-book { position: absolute; top: 61px; left: 41%; display: flex; width: 130px; height: 149px; padding: 10px 9px 10px 5px; transform: rotate(-8deg); border-radius: 5px 10px 9px 5px; background: linear-gradient(90deg, #f59e0b, #fbbf24 24%, #f97316 25%, #ea580c); box-shadow: 0 15px 31px #00000033; }
 .book-spine { width: 12px; border-right: 1px solid #ffffff48; }
-.book-page { position: relative; display: flex; flex: 1; flex-direction: column; gap: 5px; padding: 12px 9px; border-radius: 3px 6px 6px 2px; background: linear-gradient(140deg, #fff, #f0f3ff); }
-.book-page > span { width: 49px; height: 2px; border-radius: 2px; background: #dce3f9; }
+.book-page { position: relative; display: flex; flex: 1; flex-direction: column; gap: 5px; padding: 12px 9px; border-radius: 3px 6px 6px 2px; background: linear-gradient(140deg, #fff, #fff7ed); }
+.book-page > span { width: 49px; height: 2px; border-radius: 2px; background: #fed7aa; }
 .book-page > span:nth-child(2) { width: 38px; }.book-page > span:nth-child(3) { width: 43px; }
-.book-page b { position: absolute; bottom: 12px; color: #4a66bf; font-family: var(--font-display); font-size: 9px; letter-spacing: .7px; line-height: 1.35; }
-.art-cap { position: absolute; top: 45px; left: 54%; width: 71px; height: 36px; transform: rotate(-9deg); border-radius: 4px 4px 17px 17px; background: linear-gradient(155deg, #7d98f0, #4565d4); clip-path: polygon(50% 0, 100% 32%, 52% 66%, 0 32%); filter: drop-shadow(0 5px 3px #4565d43a); }
-.art-cap span { position: absolute; top: 18px; left: 45px; width: 2px; height: 16px; transform: rotate(-8deg); border-radius: 2px; background: #4663cf; }
-.art-cap i { position: absolute; top: 31px; left: 44px; width: 6px; height: 6px; border-radius: 50%; background: #e5b25d; }
-.art-star { position: absolute; color: #f0b653; }.star-one { top: 54px; left: 26%; font-size: 17px; }.star-two { top: 94px; right: 12%; color: #9aacef; font-size: 17px; }
-.art-pill { position: absolute; right: 4%; bottom: 39px; padding: 9px 11px; border: 1px solid #e5eafb; border-radius: 8px; color: #647297; background: #fffffff0; box-shadow: 0 7px 20px #4c60a413; font-size: 7px; font-weight: 700; letter-spacing: .5px; }
-.art-pill span { margin-left: 7px; color: var(--blue); }.art-dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #8d9ff0; }.dot-one { top: 101px; left: 17%; }.dot-two { right: 24%; bottom: 25px; width: 5px; height: 5px; background: #efbc69; }
-
+.book-page b { position: absolute; bottom: 12px; color: #ea580c; font-family: var(--font-display); font-size: 9px; letter-spacing: .7px; line-height: 1.35; }
+.art-cap { position: absolute; top: 45px; left: 54%; width: 71px; height: 36px; transform: rotate(-9deg); border-radius: 4px 4px 17px 17px; background: linear-gradient(155deg, #312e81, #1e1b4b); clip-path: polygon(50% 0, 100% 32%, 52% 66%, 0 32%); filter: drop-shadow(0 5px 3px #0000003a); }
+.art-cap span { position: absolute; top: 18px; left: 45px; width: 2px; height: 16px; transform: rotate(-8deg); border-radius: 2px; background: #312e81; }
+.art-cap i { position: absolute; top: 31px; left: 44px; width: 6px; height: 6px; border-radius: 50%; background: #fbbf24; }
+.art-star { position: absolute; color: #fde68a; }.star-one { top: 54px; left: 26%; font-size: 17px; }.star-two { top: 94px; right: 12%; color: #fff; font-size: 17px; }
+.art-pill { position: absolute; right: 4%; bottom: 39px; padding: 9px 11px; border: 1px solid #ffffff55; border-radius: 8px; color: #7c3aed; background: #fffffff0; box-shadow: 0 7px 20px #00000013; font-size: 7px; font-weight: 700; letter-spacing: .5px; }
+.art-pill span { margin-left: 7px; color: #ec4899; }.art-dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #fde68a; }.dot-one { top: 101px; left: 17%; }.dot-two { right: 24%; bottom: 25px; width: 5px; height: 5px; background: #fff; }
 .section-block { margin-top: 33px; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .section-heading h2, .enrollment-copy h2, .subscription-copy h2 { margin: 5px 0 0; color: #222e4a; font-family: var(--font-display); font-size: 19px; font-weight: 800; letter-spacing: -.65px; }
