@@ -64,6 +64,36 @@ function openPayment(category = null) {
   openModal(renderPaymentModal(category), category?.id ?? null);
 }
 
+function renderNotes(category) {
+  if (category.id !== "bsn") {
+    return `<p class="outline-note">High level notes for ${category.name} are coming soon.</p>`;
+  }
+  return `
+  <div style="text-align:left;line-height:1.7">
+    <h3 style="background:#2563eb;color:#fff;padding:10px 14px;border-radius:10px">🧬 BSN Biology: Chapter 1, The Cell</h3>
+    <h4 style="color:#2563eb;border-bottom:3px solid #2563eb;padding-bottom:4px">🔵 Definition</h4>
+    <p>Cell is the <mark><b>smallest structural and functional unit</b></mark> of life. All living organisms are made of cells.</p>
+    <h4 style="color:#16a34a;border-bottom:3px solid #16a34a;padding-bottom:4px">🟢 Types of Cells</h4>
+    <p><b>Prokaryotic:</b> No true nucleus. Example: <b>Bacteria</b><br>
+    <b>Eukaryotic:</b> True nucleus present. Example: <b>Human cell</b></p>
+    <h4 style="color:#9333ea;border-bottom:3px solid #9333ea;padding-bottom:4px">🟣 Important Organelles</h4>
+    <ul>
+      <li><b>Mitochondria:</b> Powerhouse of cell, <mark>ATP</mark> banata hai</li>
+      <li><b>Ribosome:</b> Protein synthesis ki jagah</li>
+      <li><b>Golgi apparatus:</b> Packaging aur transport</li>
+      <li><b>Lysosome:</b> Suicide bag, digestion karta hai</li>
+      <li><b>Nucleus:</b> Control center, DNA rakhta hai</li>
+      <li><b>Cell membrane:</b> Selectively permeable, andar bahar control karti hai</li>
+    </ul>
+    <h4 style="color:#dc2626;border-bottom:3px solid #dc2626;padding-bottom:4px">🔴 Exam Point</h4>
+    <p style="background:#fef2f2;border-left:5px solid #dc2626;padding:10px 14px;border-radius:8px"><b>Most important:</b> Mitochondria ko powerhouse is liye kehte hain kyunke yahan <b>ATP</b> banta hai. Ye MCQ har test mein ata hai.</p>
+    <h4 style="color:#d97706;border-bottom:3px solid #d97706;padding-bottom:4px">🟡 Practice MCQs</h4>
+    <p><b>Q1.</b> Powerhouse of the cell is?<br>A) Nucleus &nbsp; B) Ribosome &nbsp; C) Mitochondria &nbsp; D) Lysosome<br><b style="color:#16a34a">Answer: C</b></p>
+    <p><b>Q2.</b> Protein synthesis kahan hoti hai?<br>A) Golgi &nbsp; B) Ribosome &nbsp; C) Lysosome &nbsp; D) Vacuole<br><b style="color:#16a34a">Answer: B</b></p>
+    <p><b>Q3.</b> Suicide bag kis ko kehte hain?<br>A) Nucleus &nbsp; B) Mitochondria &nbsp; C) Lysosome &nbsp; D) Ribosome<br><b style="color:#16a34a">Answer: C</b></p>
+  </div>`;
+}
+
 function openCourse(category) {
   const subjectRows = category.subjects
     .map((subject, index) => `<li class="subject-item"><span class="subject-number">${String(index + 1).padStart(2, "0")}</span><span>${subject}</span></li>`)
@@ -74,7 +104,7 @@ function openCourse(category) {
     <p class="modal-description">${category.description}</p>
     <h3 class="activation-label">Course subject outline</h3>
     <ol class="subject-list">${subjectRows}</ol>
-    <p class="outline-note">This is the course subject outline. Lesson notes, practice materials, and test resources are not included in this site yet.</p>
+    ${renderNotes(category)}
     <div class="modal-actions"><button class="button button-primary" type="button" data-open-payment>Payment details <span aria-hidden="true">→</span></button><button class="button button-secondary" type="button" data-modal-close>Back to courses</button></div>`, category.id);
 }
 
@@ -84,7 +114,6 @@ function handleCourseAction(categoryId) {
     showToast("That course could not be found. Refresh the page and try again.", true);
     return;
   }
-
   if (getEnrolledCategories().includes(category.id)) {
     openCourse(category);
   } else {
@@ -97,7 +126,6 @@ function handleActivation(event) {
   const input = modal.querySelector("#activation-code");
   const errorMessage = modal.querySelector("#activation-error");
   const code = input.value.trim();
-
   if (!paymentCategoryId) {
     errorMessage.textContent = "Choose a course first, then enter the code issued for that course.";
     return;
@@ -107,152 +135,5 @@ function handleActivation(event) {
     input.focus();
     return;
   }
-
   try {
-    const category = categoryById.get(paymentCategoryId);
-    const activated = activateCourse(paymentCategoryId, code);
-    if (!activated) {
-      errorMessage.textContent = "That code doesn't match this course. Check the code or contact the account holder.";
-      input.focus();
-      return;
-    }
-    closeModal();
-    renderCourses();
-    showToast(`${category.name} is unlocked on this device.`);
-  } catch (error) {
-    errorMessage.textContent = error.message;
-  }
-}
-
-async function copyAccountNumber() {
-  const accountNumber = document.querySelector("#payment-account-number")?.textContent;
-  if (!accountNumber) return;
-  try {
-    await navigator.clipboard.writeText(accountNumber);
-    showToast("Easypaisa account number copied.");
-  } catch {
-    showToast("Unable to copy automatically. Please select and copy the account number.", true);
-  }
-}
-
-function activateNavigationLink(link) {
-  document.querySelectorAll("[data-nav-link]").forEach((navLink) => {
-    navLink.classList.toggle("is-active", navLink === link);
-  });
-  closeSidebar();
-}
-
-document.addEventListener("click", (event) => {
-  const target = event.target;
-  if (!(target instanceof Element)) return;
-
-  const courseAction = target.closest("[data-course-action]");
-  if (courseAction) {
-    try {
-      handleCourseAction(courseAction.dataset.courseAction);
-    } catch (error) {
-      showToast(error.message, true);
-    }
-    return;
-  }
-
-  const sliderButton = target.closest("[data-slider]");
-  if (sliderButton) {
-    slider.scroll(sliderButton.dataset.slider === "next" ? 1 : -1);
-    return;
-  }
-
-  if (target.closest("[data-open-payment]")) {
-    const category = paymentCategoryId ? categoryById.get(paymentCategoryId) : null;
-    openPayment(category);
-    return;
-  }
-
-  if (target.closest("[data-modal-close]") || target.closest(".modal-close")) {
-    closeModal();
-    return;
-  }
-
-  if (target.closest("[data-copy-payment]")) {
-    void copyAccountNumber();
-    return;
-  }
-
-  const navLink = target.closest("[data-nav-link]");
-  if (navLink) {
-    activateNavigationLink(navLink);
-    return;
-  }
-
-  if (target.closest(".mobile-menu-button")) {
-    const isOpen = sidebar.classList.toggle("is-open");
-    sidebarBackdrop.classList.toggle("is-visible", isOpen);
-    mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
-    document.body.classList.toggle("navigation-open", isOpen);
-    return;
-  }
-
-  if (target.closest(".sidebar-backdrop")) {
-    closeSidebar();
-    return;
-  }
-
-  if (target === modalBackdrop) closeModal();
-});
-
-modal.addEventListener("submit", (event) => {
-  if (event.target instanceof HTMLFormElement && event.target.id === "activation-form") {
-    handleActivation(event);
-  }
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closeModal();
-    closeSidebar();
-  }
-
-  if (event.key !== "Tab" || modalBackdrop.hidden) return;
-  const focusableElements = [...modal.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href]')];
-  if (focusableElements.length === 0) return;
-  const first = focusableElements[0];
-  const last = focusableElements.at(-1);
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault();
-    first.focus();
-  }
-});
-
-const slider = initializeSlider(popularTrack, document.querySelector("#slider-progress-fill"));
-
-const observedSections = ["dashboard", "courses", "entry-tests", "popular", "subscription"]
-  .map((id) => document.getElementById(id))
-  .filter(Boolean);
-
-if ("IntersectionObserver" in window) {
-  const navigationObserver = new IntersectionObserver((entries) => {
-    const visibleEntry = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!visibleEntry) return;
-
-    const matchingLink = document.querySelector(`[data-nav-link][href="#${visibleEntry.target.id}"]`);
-    if (matchingLink) {
-      document.querySelectorAll("[data-nav-link]").forEach((navLink) => {
-        navLink.classList.toggle("is-active", navLink === matchingLink);
-      });
-    }
-  }, { rootMargin: "-18% 0px -62% 0px", threshold: [0.05, 0.25, 0.5] });
-
-  observedSections.forEach((section) => navigationObserver.observe(section));
-}
-
-try {
-  renderCourses();
-} catch (error) {
-  showToast(error.message, true);
-  categoryGrid.innerHTML = '<p class="outline-note">Your saved course access could not be loaded. Please clear this site’s saved data to start again.</p>';
-}
+    const category = categoryById.get(payment
