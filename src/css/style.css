@@ -120,7 +120,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .course-icon-blue { color: #4b6be0; background: #eef2ff; }.course-icon-rose { color: #df758b; background: #fff0f3; }.course-icon-amber { color: #c78724; background: #fff5e4; }.course-icon-purple { color: #9272d2; background: #f4efff; }.course-icon-cyan { color: #339bb0; background: #eaf8fb; }.course-icon-green { color: #2b9b70; background: #eaf8f1; }
 .course-lock { display: inline-flex; align-items: center; gap: 5px; padding: 5px 7px; border-radius: 20px; color: #919bb0; background: #f5f7fa; font-size: 8px; font-weight: 600; }
 .course-lock.is-unlocked { color: #218b64; background: #eaf7f1; }
-.course-card h3 { margin: 12px 0 4px; color: #2a3653; font-family: var(--font-display); font-size: 13px; font-weight: 800; letter-spacing: -.2px; }
+.course-card h3 { margin: 20px 0 4px; color: #2a3653; font-family: var(--font-display); font-size: 20px; font-weight: 800; letter-spacing: -.2px; }
 .course-card p { min-height: 30px; margin: 0; color: #8993a5; font-size: 9px; line-height: 1.65; }
 .course-card-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid #f0f2f6; }
 .course-subject-count { color: #a0a8b7; font-size: 8px; }
@@ -136,7 +136,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .popular-card { position: relative; min-height: 137px; padding: 15px; overflow: hidden; border: 1px solid #e9edf5; border-radius: 12px; background: linear-gradient(135deg, #fff 35%, #f3f6ff); scroll-snap-align: start; }
 .popular-card::after { position: absolute; right: -19px; bottom: -34px; width: 100px; height: 100px; border: 1px solid #e2e8fb; border-radius: 50%; content: ""; }
 .popular-card-top { display: flex; align-items: center; justify-content: space-between; }
-.popular-card h3 { margin: 11px 0 4px; color: #293651; font-family: var(--font-display); font-size: 13px; font-weight: 800; }
+.popular-card h3 { margin: 20px 0 4px; color: #293651; font-family: var(--font-display); font-size: 13px; font-weight: 800; }
 .popular-card p { max-width: 225px; margin: 0; color: #8a94a8; font-size: 9px; line-height: 1.6; }
 .popular-card .course-action { position: absolute; right: 14px; bottom: 13px; z-index: 1; }
 .slider-progress { height: 3px; margin-top: 3px; overflow: hidden; border-radius: 5px; background: #e9edf6; }
