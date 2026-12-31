@@ -231,21 +231,26 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 }
 
 /* Colorful cards */
-.course-card { border: 0; border-radius: 18px; }
+.course-card { min-height: 0; border: 0; border-radius: 18px; }
 .course-card:nth-child(1) { background: linear-gradient(145deg, #dcfce7, #bbf7d0); }
 .course-card:nth-child(2) { background: linear-gradient(145deg, #ffe4e6, #fecdd3); }
 .course-card:nth-child(3) { background: linear-gradient(145deg, #ede9fe, #ddd6fe); }
 .course-card:nth-child(4) { background: linear-gradient(145deg, #dbeafe, #bfdbfe); }
 .course-card:nth-child(5) { background: linear-gradient(145deg, #d1fae5, #a7f3d0); }
 .course-card:nth-child(6) { background: linear-gradient(145deg, #fce7f3, #fbcfe8); }
-.course-icon { width: 52px; height: 52px; border-radius: 16px; font-size: 28px; background: #ffffffaa; }
+.course-icon { width: 58px; height: 58px; border-radius: 16px; font-size: 32px; background: #ffffffaa; }
 .course-lock { padding: 6px 10px; color: #7c2d12; background: #ffffffbb; font-size: 9px; font-weight: 700; }
 .course-lock.is-unlocked { color: #fff; background: #16a34a; }
 .course-card h3 { color: #1e1b4b; font-size: 15px; }
-.course-card p { color: #475569; }
-.course-action { padding: 9px 16px; border-radius: 20px; color: #fff; background: #7c3aed; font-size: 10px; }
+.course-card p { min-height: 0; color: #475569; }
+.course-card-bottom { flex-direction: row; align-items: center; }
+.course-action { padding: 10px 18px; border-radius: 20px; color: #fff; background: #7c3aed; font-size: 10px; }
 .course-action:hover { color: #fff; background: #5b21b6; }
+.course-card:has(.is-unlocked) .course-action { background: #16a34a; }
 @media (max-width: 520px) {
-  .course-icon { width: 44px; height: 44px; font-size: 24px; }
+  .course-card { min-height: 0; padding: 13px; }
+  .course-icon { width: 50px; height: 50px; font-size: 27px; }
   .course-card h3 { font-size: 13px; }
+  .course-card-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .course-action { padding: 9px 16px; }
 }
