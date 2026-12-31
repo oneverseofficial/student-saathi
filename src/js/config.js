@@ -1,8 +1,8 @@
 export const PAYMENT_CONFIG = Object.freeze({
   amount: 299,
   currency: "Rs.",
-  accountNumber: "03XX-XXXXXXX",
-  accountName: "Student Saathi",
+    accountNumber: "03263750358",
+  accountName: "TAIMOOR ABBAS",
   paymentUrl: "https://easypaisa.com.pk/",
 });
 
