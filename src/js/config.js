@@ -16,3 +16,5 @@ export const ACTIVATION_CODES = Object.freeze({
   nts: "SAATHI-NTS-2026",
   government: "SAATHI-GOVT-2026",
 });
+export const SUPABASE_URL = 'https://wrjswkbtrzqyqiibjxam.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_02dZY4bvVjNCF5tCJId2pg_cwz4LYx0';
