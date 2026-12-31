@@ -1,7 +1,7 @@
 import { CATEGORIES, renderCategoryCard, renderPopularCard } from "./categories.js";
 import { activateCourse, getEnrolledCategories } from "./enrollment.js";
 import { renderPaymentModal } from "./subscription.js";
-import { initializeSlider } from "./slider.js";
+import { renderNotes } from "./notes.js";
 
 const categoryById = new Map(CATEGORIES.map((category) => [category.id, category]));
 const categoryGrid = document.querySelector("#category-grid");
